@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>超级无敌喜欢你</title>
+    <style>
+        * { margin: 0; padding: 0; }
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e1e2f, #2d1b3d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* 动态飘落的爱心背景 (纯CSS) */
+        .hearts span {
+            position: fixed;
+            color: #ff6b81;
+            font-size: 24px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 60px 80px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        h1 { color: #fff; font-size: 50px; font-family: "Arial", sans-serif; text-shadow: 0 0 20px #ff4757; }
+        p { color: #dfe6e9; font-size: 22px; margin: 20px 0 40px; font-family: "微软雅黑"; }
+        .btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 30px #ff4757;
+            font-weight: bold;
+        }
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff6b81;
+            box-shadow: 0 0 50px #ff6b81;
+        }
+        /* 跳转页面 (一开始隐藏) */
+        #secretPage {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ff9a9e, #fecfef);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: "楷体";
+        }
+        #secretPage h1 { color: #c0392b; font-size: 60px; }
+        #secretPage p { color: #2c3e50; font-size: 30px; }
+    </style>
+</head>
+<body>
+
+<!-- 动态爱心 (由JS生成) -->
+<div class="hearts" id="heartsContainer"></div>
+
+<!-- 主页面 -->
+<div class="card" id="mainCard">
+    <h1>❤️ 我喜欢你 ❤️</h1>
+    <p>周涵，做我女朋友好吗？</p>
+    <button class="btn" onclick="sayYes()">当然啦！点击我！</button>
+</div>
+
+<!-- 点击后跳转的惊喜页面 -->
+<div id="secretPage">
+    <h1>🎉 我就知道你会答应的！ 🎉</h1>
+    <p>我会一直一直对你好 ❤️</p>
+    <p style="font-size:24px; margin-top:20px;">—— 来自彬彬</p>
+    <button onclick="location.reload()" style="margin-top:40px; padding:10px 30px; border-radius:20px; border:0; background:#2d3436; color:white; cursor:pointer;">再看一遍</button>
+</div>
+
+<script>
+    // 1. 生成飘落的爱心
+    const container = document.getElementById('heartsContainer');
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = ['❤️','💕','💗','✨'][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        heart.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(heart);
+    }
+
+    // 2. 点击按钮的响应
+    function sayYes() {
+        document.getElementById('mainCard').style.display = 'none';
+        document.getElementById('secretPage').style.display = 'flex';
+        // 播放一个简单的庆祝效果 (控制台会显示)
+        console.log('%c 太棒了！表白成功！ ', 'background: #ff4757; color: #fff; font-size: 20px;');
+    }
+</script>
+</body>
+</html>
